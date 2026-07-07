@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Niko AI — لوحتك</title>
+<link rel="stylesheet" href="style.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+
+</style>
+</head>
+<body id="body">
+
+<div class="app">
+
+  <div class="header">
+    <div class="brand">
+      <div class="brand-mark">ن</div>
+      <div>
+        <div class="brand-name">Niko AI</div>
+        <div class="brand-sub">مساعدك الذكي اليومي</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="search-wrap">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="ابحثي في الويب...">
+      </div>
+      <div class="greeting">
+        <div class="hi">صباح الإنجاز</div>
+        <div class="name">مرحبًا يا ريم ✨</div>
+      </div>
+      <button class="icon-btn" id="settingsBtn" title="الإعدادات" aria-label="فتح الإعدادات">⚙️</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="orb"></div>
+    <div class="hero-content">
+      <span class="eyebrow">تحفيز اليوم</span>
+      <div class="quote" id="quote">كل خطوة صغيرة اليوم، هي أساس نجاح كبير غدًا.</div>
+      <button class="refresh-btn" id="refreshBtn">اعطيني تحفيزًا آخر</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-num">🔥 12</div>
+      <div class="stat-label">يوم متتالي من الإنجاز</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="doneCount">4/6</div>
+      <div class="stat-label">مهام اليوم منجزة</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3</div>
+      <div class="stat-label">أهداف قيد التقدم</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card chat-card">
+      <div>
+        <h3><span class="tag-dot"></span> تحدثي مع Niko</h3>
+        <p>عندك سؤال برمجي، فكرة مشروع، أو محتاجة تنظمي يومك؟ Niko جاهز يساعدك في أي وقت.</p>
+      </div>
+      <button class="chat-btn">ابدئي المحادثة →</button>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-dot"></span> مهامي اليوم</h3>
+      <div class="task-list" id="taskList">
+        <label class="task-item"><input type="checkbox" checked><span>مراجعة الفصل الثالث</span></label>
+        <label class="task-item"><input type="checkbox" checked><span>حل تمارين البرمجة</span></label>
+        <label class="task-item"><input type="checkbox" checked><span>كتابة ملخص المحاضرة</span></label>
+        <label class="task-item"><input type="checkbox" checked><span>الرد على رسائل الفريق</span></label>
+        <label class="task-item"><input type="checkbox"><span>قراءة 10 صفحات</span></label>
+        <label class="task-item"><input type="checkbox"><span>التخطيط ليوم غد</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-dot"></span> وجباتي اليوم 🍽️</h3>
+      <div class="meal-row">
+        <div class="meal-icon">🌅</div>
+        <div class="meal-info"><div class="meal-label">فطور</div><input class="meal-input" type="text" value="شوفان بالفواكه"></div>
+        <input type="checkbox" class="meal-check" checked>
+      </div>
+      <div class="meal-row">
+        <div class="meal-icon">☀️</div>
+        <div class="meal-info"><div class="meal-label">غداء</div><input class="meal-input" type="text" value="صدر دجاج مشوي وسلطة"></div>
+        <input type="checkbox" class="meal-check" checked>
+      </div>
+      <div class="meal-row">
+        <div class="meal-icon">🌙</div>
+        <div class="meal-info"><div class="meal-label">عشاء</div><input class="meal-input" type="text" value="شوربة خضار خفيفة"></div>
+        <input type="checkbox" class="meal-check">
+      </div>
+      <div class="meal-row">
+        <div class="meal-icon">🍎</div>
+        <div class="meal-info"><div class="meal-label">سناك</div><input class="meal-input" type="text" value="حفنة مكسرات"></div>
+        <input type="checkbox" class="meal-check">
+      </div>
+    </div>
+
+    <div class="card tip-card">
+      <h3><span class="tag-dot"></span> نصيحة اليوم الغذائية 🥗</h3>
+      <div class="tip-text" id="tipText">اشربي كوب ماء قبل كل وجبة، يساعدك على الهضم ويعطيك إحساس شبع أفضل.</div>
+      <button class="tip-btn" id="tipBtn">نصيحة جديدة</button>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-dot"></span> شرب الماء 💧</h3>
+      <div class="water-row" id="waterRow"></div>
+      <div class="water-label"><span class="water-count" id="waterCount">3</span> من 8 أكواب اليوم</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-dot"></span> تقدم أهدافي</h3>
+      <div class="goal"><div class="goal-top"><span>تعلم React</span><span>70%</span></div><div class="bar"><div class="bar-fill" style="width:70%"></div></div></div>
+      <div class="goal"><div class="goal-top"><span>مشروع التخرج</span><span>40%</span></div><div class="bar"><div class="bar-fill" style="width:40%"></div></div></div>
+      <div class="goal"><div class="goal-top"><span>القراءة الشهرية</span><span>85%</span></div><div class="bar"><div class="bar-fill" style="width:85%"></div></div></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-dot"></span> ملاحظاتي السريعة</h3>
+      <div class="note">فكرة: إضافة تذكير صوتي للمهام المتأخرة.</div>
+      <div class="note">لا تنسي مراجعة تصميم قاعدة البيانات قبل الاجتماع.</div>
+      <div class="note">اقتباس أعجبني: "الانضباط هو الجسر بين الهدف والإنجاز."</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-dot"></span> تعلم لغة اليوم 🌍</h3>
+      <select class="lang-select" id="langSelect">
+        <option value="en">الإنجليزية</option>
+        <option value="fr">الفرنسية</option>
+        <option value="tr">التركية</option>
+      </select>
+      <div class="flashcard" id="flashcard">
+        <div class="flash-word" id="flashWord">Consistency</div>
+        <div class="flash-meaning" id="flashMeaning">الاستمرارية — مثال: Consistency beats motivation.</div>
+        <div class="flash-hint">اضغطي لرؤية المعنى</div>
+      </div>
+      <div class="lang-footer">
+        <span class="lang-streak">🔥 5 أيام تعلم متتالية</span>
+        <button class="next-btn" id="nextWordBtn">التالية</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-dot"></span> ركن الترفيه 🎬</h3>
+      <div id="watchList"></div>
+      <div class="watch-footer"><span id="watchCount">0</span> في قائمتي لوقت الفراغ</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-dot"></span> مزاجي اليوم 🎭</h3>
+      <div class="mood-row" id="moodRow">
+        <button class="mood-btn" data-mood="1">😔</button>
+        <button class="mood-btn" data-mood="2">😐</button>
+        <button class="mood-btn selected" data-mood="3">🙂</button>
+        <button class="mood-btn" data-mood="4">😄</button>
+        <button class="mood-btn" data-mood="5">🤩</button>
+      </div>
+      <div class="mood-history" id="moodHistory"></div>
+      <div class="mood-history-label">مزاجك آخر 7 أيام</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-dot"></span> مؤقت التركيز ⏱️</h3>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div class="timer-controls">
+        <button class="timer-btn" id="timerStart">ابدئي</button>
+        <button class="timer-btn secondary" id="timerReset">إعادة</button>
+      </div>
+      <div class="timer-label">جلسة تركيز 25 دقيقة ثم استراحة 5 دقائق</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-dot"></span> يوميات الامتنان 🌷</h3>
+      <input class="grat-input" id="grat1" type="text" placeholder="اليوم أنا ممتنة لـ...">
+      <input class="grat-input" id="grat2" type="text" placeholder="شيء جعلني أبتسم اليوم...">
+      <input class="grat-input" id="grat3" type="text" placeholder="إنجاز صغير فخورة فيه...">
+      <button class="grat-save" id="gratSave">حفظ يوميات اليوم</button>
+      <div id="gratEntries">
+        <div class="grat-entry">أمس: ممتنة لدعم صديقتي، وفخورة إني خلصت الواجب بدري.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="affirm">أنتِ أقوى مما تتخيلين، وأقرب للنجاح مما تعتقدين 🌸</div>
+
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h2>الإعدادات</h2>
+    <button class="close-btn" id="closeDrawer" aria-label="إغلاق">✕</button>
+  </div>
+
+  <div class="drawer-section">
+    <h4>خلفية التطبيق</h4>
+    <div class="swatches" id="swatches">
+      <div class="swatch active" data-bg="default" style="background:linear-gradient(135deg,#FBF3EF,#F3E4DD)"></div>
+      <div class="swatch" data-bg="rose" style="background:linear-gradient(135deg,#F7DCE4,#E3A8B8)"></div>
+      <div class="swatch" data-bg="lavender" style="background:linear-gradient(135deg,#EFE9F5,#C9BEDD)"></div>
+      <div class="swatch" data-bg="mint" style="background:linear-gradient(135deg,#E7F2EC,#B7D9C6)"></div>
+      <div class="swatch" data-bg="sunset" style="background:linear-gradient(135deg,#FCE0C7,#F3A98A)"></div>
+      <div class="swatch" data-bg="gold" style="background:linear-gradient(135deg,#FBF0DC,#E8C480)"></div>
+      <div class="swatch" data-bg="night" style="background:linear-gradient(135deg,#2A1F30,#3B1F2B)"></div>
+      <div class="swatch" data-bg="sky" style="background:linear-gradient(135deg,#DCEEF7,#A9CBE0)"></div>
+    </div>
+  </div>
+
+  <div class="drawer-section">
+    <h4>صورة خلفية مخصصة</h4>
+    <label class="upload-box">
+      📷 اضغطي لرفع صورة من جهازك
+      <input type="file" id="bgUpload" accept="image/*">
+    </label>
+    <button class="reset-btn" id="resetBg">إعادة الخلفية الافتراضية</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">أحسنتِ! خطوة أقرب لهدفك ✨</div>
+
+<script src="script.js">
+
+</script>
+
+</body>
+</html>
