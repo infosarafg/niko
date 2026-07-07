@@ -2,6 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3B1F2B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Niko AI — المحادثة</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@300;400;500;700;800&display=swap');
@@ -18,8 +23,9 @@
   --ink-soft:#6E5460;
   --white:#FFFDFB;
 }
-*{ box-sizing:border-box; margin:0; padding:0; }
+*{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
 html,body{ height:100%; }
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 body{
   font-family:'Tajawal', sans-serif;
   background:
@@ -29,19 +35,38 @@ body{
   color:var(--ink);
   display:flex; justify-content:center;
   min-height:100vh;
-  padding:20px 14px;
+  padding:20px 14px calc(20px + env(safe-area-inset-bottom));
 }
 
 .chat-app{
   width:100%; max-width:640px;
   display:flex; flex-direction:column;
-  height:calc(100vh - 40px);
+  height:calc(100vh - 40px - env(safe-area-inset-bottom) - 76px);
   background:var(--white);
   border-radius:26px;
   box-shadow:0 10px 40px rgba(59,31,43,0.10);
   overflow:hidden;
   border:1px solid var(--cream-2);
+  margin-bottom:12px;
 }
+
+/* Bottom navigation (shared across pages) */
+.bottom-nav{
+  position:fixed; left:0; right:0; bottom:0; z-index:350;
+  display:flex; justify-content:space-around; align-items:center;
+  background:rgba(255,253,251,0.92); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--cream-2);
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+  box-shadow:0 -4px 20px rgba(59,31,43,0.08);
+}
+.nav-item{
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  text-decoration:none; color:var(--ink-soft); font-size:11px; font-weight:700;
+  padding:6px 14px; border-radius:14px; min-width:64px; transition:all 0.2s;
+}
+.nav-icon{ font-size:20px; line-height:1; }
+.nav-item.active{ color:var(--plum); background:var(--cream); }
+.nav-item:active{ transform:scale(0.94); }
 
 /* Header */
 .chat-header{
@@ -111,8 +136,12 @@ body{
 }
 .input-bar textarea{
   flex:1; resize:none; border:1px solid var(--cream-2); border-radius:16px;
-  padding:11px 15px; font-family:'Tajawal'; font-size:14px; color:var(--ink);
+  padding:11px 15px; font-family:'Tajawal'; font-size:16px; color:var(--ink);
   max-height:110px; line-height:1.5;
+}
+@media (max-width:680px){
+  .msg-row{ max-width:92%; }
+  .send-btn, .mic-btn{ width:46px; height:46px; }
 }
 .input-bar textarea:focus{ outline:none; border-color:var(--rose); }
 .send-btn{
@@ -197,6 +226,18 @@ body{
   <div class="listening-note" id="listeningNote"></div>
   <div class="error-note" id="errorNote"></div>
 </div>
+
+<nav class="bottom-nav">
+  <a href="index.html" class="nav-item">
+    <span class="nav-icon">🏠</span><span class="nav-label">الرئيسية</span>
+  </a>
+  <a href="chat.html" class="nav-item active">
+    <span class="nav-icon">💬</span><span class="nav-label">Niko</span>
+  </a>
+  <a href="videos.html" class="nav-item">
+    <span class="nav-icon">🎬</span><span class="nav-label">فيديوهات</span>
+  </a>
+</nav>
 
 <script>
 const messagesEl = document.getElementById('messages');
